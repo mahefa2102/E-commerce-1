@@ -1,0 +1,195 @@
+/* ---------- Base ---------- */
+:root {
+    --fond: #F5EFE6; --texte: #1F1B16; --accent: #B4472B;
+    --olive: #4F5B3A; --texte-2: #4A433A; --discret: #6B6358;
+    --titre: 'Fraunces', Georgia, serif;
+}
+body { margin: 0; background: var(--fond); color: var(--texte);
+       font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+h1, h2, h3 { margin: 0; font-family: var(--titre); font-weight: 400; }
+p { margin: 0; }
+img { display: block; }
+
+/* Sections centrées (largeur max 1280 px) */
+.entete, .hero, .univers, .nouveautes, .bloc, .newsletter, .liste-tete, .liste,
+.fiche-page, .similaires, .pied-grille, .pied-bas { max-width: 1280px; margin: 0 auto; }
+
+/* ---------- Éléments communs ---------- */
+.surtitre { font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--accent); font-weight: 700; }
+.bouton-plein { background: var(--accent); color: #fff; border-radius: 999px;
+                padding: 16px 32px; font-weight: 700; font-size: 16px; }
+.bouton-clair { background: var(--fond); color: var(--texte); border-radius: 999px;
+                padding: 15px 30px; font-weight: 700; align-self: flex-start; }
+.bouton-plein:hover { color: #fff; }
+.bouton-clair:hover { color: var(--texte); }
+.lien-souligne { font-weight: 700; border-bottom: 2px solid var(--texte); padding: 6px 0; }
+.petit { font-size: 14px; }
+.titre-section { font-size: 52px; letter-spacing: -.02em; line-height: 1.08; }
+.vide { color: var(--discret); }
+.cache { position: absolute; left: -9999px; }
+.hero h1 em, .titre-page em, .titre-news em, .titre-similaire em { color: var(--accent); }
+
+/* ---------- Header ---------- */
+.annonce { background: var(--texte); color: var(--fond); text-align: center; font-size: 13px;
+           letter-spacing: .08em; text-transform: uppercase; padding: 12px 24px; }
+.entete { padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center;
+          justify-content: space-between; gap: 16px 32px; }
+.logo { font-family: var(--titre); font-style: italic; font-weight: 600;
+        font-size: 30px; letter-spacing: -.01em; }
+.menu { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px; font-weight: 500; }
+.menu a { padding: 10px 0; }
+.menu a.actif, .onglets a.actif { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.panier { border: 1.5px solid var(--texte); border-radius: 999px; padding: 11px 22px;
+          font-size: 14px; font-weight: 700; }
+
+/* ---------- Accueil : bannière ---------- */
+.hero { padding: 48px 40px 96px; display: grid; align-items: center; gap: 48px;
+        grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); }
+.hero-texte { display: flex; flex-direction: column; gap: 28px; }
+.hero h1 { font-size: 76px; line-height: 1.02; letter-spacing: -.025em; }
+.intro { font-size: 19px; max-width: 460px; color: var(--texte-2); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.hero-visuel { position: relative; height: 640px; }
+.hero-visuel img { position: absolute; object-fit: cover; }
+.hv-grande { right: 0; top: 0; width: 68%; height: 600px; border-radius: 999px 999px 0 0; }
+.hv-ronde { left: 0; bottom: 0; width: 230px; height: 230px; border-radius: 50%;
+            border: 8px solid var(--fond); }
+.hv-sac { left: 6%; top: 40px; width: 150px; height: 190px; border-radius: 16px; }
+.hv-badge { position: absolute; right: -4px; bottom: 34px; width: 128px; height: 128px;
+            border-radius: 50%; background: var(--accent); color: #fff; display: flex;
+            align-items: center; justify-content: center; text-align: center;
+            font-family: var(--titre); font-style: italic; font-size: 19px; line-height: 1.15;
+            padding: 12px; box-sizing: border-box; transform: rotate(-10deg); }
+
+/* ---------- Accueil : bande verte ---------- */
+.bande { background: var(--olive); color: var(--fond); overflow: hidden; }
+.bande div { max-width: 1280px; margin: 0 auto; padding: 34px 40px; display: flex;
+             flex-wrap: wrap; justify-content: space-between; gap: 12px 40px;
+             font-family: var(--titre); font-style: italic; font-size: 40px; }
+
+/* ---------- Accueil : vignettes des catégories ---------- */
+.univers { padding: 112px 40px 40px; }
+.titre-ligne { display: flex; flex-wrap: wrap; justify-content: space-between;
+               align-items: end; gap: 16px 40px; margin-bottom: 56px; }
+.sous-titre { max-width: 380px; color: var(--texte-2); }
+.vignettes { display: grid; gap: 28px; align-items: start;
+             grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+.vignette { display: flex; flex-direction: column; gap: 14px; }
+.vignette:nth-child(even) { margin-top: 56px; }
+.vignette img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 999px 999px 0 0; }
+.vignette-nom { display: flex; justify-content: space-between; align-items: baseline;
+                font-family: var(--titre); font-size: 28px; }
+.vignette-num { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; color: var(--discret); }
+
+/* ---------- Accueil : nouveautés ---------- */
+.nouveautes { padding: 96px 40px 40px; }
+.nouveautes .titre-section { margin-bottom: 56px; }
+.rayon { display: grid; gap: 24px; padding: 40px 0; border-top: 1.5px solid var(--texte);
+         grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.rayon:last-child { border-bottom: 1.5px solid var(--texte); }
+.rayon-intro { display: flex; flex-direction: column; gap: 14px; }
+.rayon-intro h3 { font-style: italic; font-size: 40px; }
+.rayon-intro p { color: var(--texte-2); font-size: 15px; }
+.rayon-intro .lien-souligne { align-self: flex-start; }
+
+/* ---------- Carte produit ---------- */
+.carte { display: flex; flex-direction: column; gap: 12px; }
+.carte img { width: 100%; aspect-ratio: 370/390; object-fit: cover; border-radius: 6px; }
+.carte-info { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.carte-nom { font-family: var(--titre); font-size: 24px; }
+.carte-prix { font-weight: 700; }
+.carte-petite { gap: 10px; }
+.carte-petite .carte-nom { font-size: 20px; }
+.carte-moyenne .carte-nom { font-size: 22px; }
+
+/* ---------- Accueil : bloc maroquinerie ---------- */
+.bloc { padding: 72px 40px; }
+.bloc-vert { background: var(--olive); color: var(--fond); border-radius: 28px; padding: 56px;
+             display: grid; gap: 48px; align-items: center;
+             grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+.bloc-texte { display: flex; flex-direction: column; gap: 22px; }
+.bloc-texte .surtitre { color: #E9C9A8; }
+.bloc-texte p { max-width: 420px; font-size: 17px; }
+.bloc-images { display: flex; gap: 20px; }
+.bloc-images img { flex: 1; min-width: 0; aspect-ratio: 3/4; object-fit: cover;
+                   border-radius: 999px 999px 0 0; }
+.bloc-images img:last-child { margin-top: 48px; }
+
+/* ---------- Accueil : lettre d'information ---------- */
+.newsletter { padding: 40px 40px 112px; text-align: center; display: flex;
+              flex-direction: column; align-items: center; gap: 24px; }
+.titre-news { font-size: 60px; line-height: 1.05; letter-spacing: -.025em; max-width: 760px; }
+.newsletter p { color: var(--texte-2); max-width: 460px; }
+.newsletter form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+                   width: 100%; max-width: 560px; }
+.newsletter input { flex: 1 1 280px; min-width: 0; height: 56px; box-sizing: border-box;
+                    border: 1.5px solid var(--texte); border-radius: 999px; background: transparent;
+                    padding: 0 24px; font: inherit; font-size: 16px; color: var(--texte); }
+.newsletter button { height: 56px; background: var(--texte); color: var(--fond); border: 0;
+                     border-radius: 999px; padding: 0 32px; font: inherit; font-weight: 700;
+                     font-size: 16px; cursor: pointer; }
+
+/* ---------- Liste des produits ---------- */
+.liste-tete { padding: 40px 40px 24px; }
+.fil-ariane { font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--discret); margin-bottom: 28px; }
+.fil-ariane .courant { color: var(--texte); font-weight: 700; }
+.liste-titre { display: flex; flex-wrap: wrap; justify-content: space-between;
+               align-items: end; gap: 20px 48px; }
+.titre-page { font-size: 92px; line-height: 1; letter-spacing: -.03em; }
+.intro-liste { max-width: 340px; color: var(--texte-2); font-size: 17px; }
+.onglets { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 48px; padding: 14px 0;
+           border-top: 1.5px solid var(--texte); border-bottom: 1px solid #CFC5B5;
+           font-size: 15px; font-weight: 500; }
+.onglets a { padding: 8px 0; }
+.onglets a.actif { font-weight: 700; }
+.liste { padding: 32px 40px 64px; }
+.grille-produits { display: grid; gap: 48px 28px;
+                   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.grille-produits .carte:nth-child(3n+2) { margin-top: 56px; }
+
+/* ---------- Fiche produit ---------- */
+.fiche-page { padding: 40px 40px 96px; }
+.fiche { display: grid; gap: 64px; align-items: start;
+         grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); }
+.fiche-photo img { width: 100%; aspect-ratio: 770/400; object-fit: cover; border-radius: 6px; }
+.fiche-infos { display: flex; flex-direction: column; gap: 24px; }
+.titre-fiche { font-size: 72px; line-height: 1; letter-spacing: -.025em; }
+.prix-fiche { font-family: var(--titre); font-size: 36px; color: var(--accent); }
+.description { font-size: 18px; color: var(--texte-2); max-width: 480px; }
+.achat { border-top: 1.5px solid var(--texte); padding-top: 28px; display: flex;
+         flex-direction: column; gap: 20px; }
+.quantite { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;
+            font-weight: 700; font-size: 15px; }
+.compteur { display: flex; align-items: center; gap: 6px; }
+.compteur button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--texte);
+                   background: transparent; font: inherit; font-size: 22px; cursor: pointer;
+                   color: var(--texte); }
+#qty { min-width: 48px; text-align: center; font-weight: 700; font-size: 20px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; }
+.total b { font-family: var(--titre); font-size: 30px; font-weight: 600; }
+.bouton-achat { height: 60px; background: var(--accent); color: #fff; border: 0;
+                border-radius: 999px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+.similaires { padding: 0 40px 112px; }
+.similaires-tete { display: flex; flex-wrap: wrap; justify-content: space-between;
+                   align-items: end; gap: 16px 40px; padding-top: 56px;
+                   border-top: 1.5px solid var(--texte); margin-bottom: 40px; }
+.titre-similaire { font-size: 48px; letter-spacing: -.02em; }
+.grille-similaires { display: grid; gap: 28px;
+                     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+
+/* ---------- Footer ---------- */
+.pied { background: var(--texte); color: #E8E0D2; }
+.pied-grille { padding: 80px 40px 40px; display: grid; gap: 40px;
+               grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.pied-colonne { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.pied-colonne b { color: var(--fond); font-size: 15px; }
+.pied-colonne a { padding: 4px 0; }
+.pied-adresse { gap: 14px; }
+.pied-adresse p { max-width: 260px; }
+.pied-logo { font-family: var(--titre); font-style: italic; font-weight: 600;
+             font-size: 32px; color: var(--fond); }
+.pied-bas { padding: 0 40px 40px; font-size: 13px; color: #B9B0A0; }
